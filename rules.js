@@ -1,0 +1,12 @@
+// Heuristic indicators. Scores are combined and capped at 100.
+// Keep rules broad enough to catch patterns, but avoid treating one keyword as proof.
+const rules = [
+  {name:"Urgency or threat", patterns:[/\b(act|respond|verify|pay)\s+(now|immediately|today)\b/i, /\b(account|card|connection)\s+(will be|has been)\s+(blocked|suspended|disconnected)\b/i, /\bwithin\s+\d+\s+hours?\b/i], points:18, why:"Uses urgency or a threat to pressure the recipient."},
+  {name:"Credential or secret-code request", patterns:[/\b(share|send|provide|enter|confirm)\b.{0,35}\b(otp|one[- ]time password|pin|password|cvv|verification code)\b/i, /\b(otp|pin|password|cvv)\b.{0,30}\b(share|send|provide|enter)\b/i], points:32, why:"Appears to request a password, OTP, PIN or other secret code."},
+  {name:"Account verification bait", patterns:[/\b(complete|update|re[- ]?verify)\s+(your\s+)?(kyc|account|identity|profile)\b/i, /\bkyc\s+(expired|pending|update|required)\b/i], points:20, why:"Requests account or identity verification, a common phishing theme."},
+  {name:"Unexpected prize or reward", patterns:[/\b(lottery|lucky winner|you have won|cash prize|claim your prize|selected winner)\b/i, /\bfree\s+(gift|iphone|voucher|reward)\b/i], points:22, why:"Promises an unexpected prize or reward."},
+  {name:"Payment or fee pressure", patterns:[/\b(registration fee|processing fee|advance fee|pay to unlock|release fee)\b/i, /\b(refund|cashback)\b.{0,35}\b(claim|verify|link)\b/i], points:24, why:"Mentions an upfront fee or payment-related bait."},
+  {name:"Suspicious job offer", patterns:[/\b(work from home|part[- ]time job|earn daily|guaranteed income)\b/i, /\b(no experience)\b.{0,40}\b(₹|rs\.?|rupees|\d{3,})/i], points:16, why:"Uses an unusually easy or high-paying job offer."},
+  {name:"Impersonation or delivery pressure", patterns:[/\b(bank|sbi|hdfc|icici|axis|rbi|income tax|police|customs|courier|parcel)\b.{0,60}\b(urgent|blocked|suspended|pending|verify|fee|arrest)\b/i, /\b(digital arrest|parcel on hold|delivery failed)\b/i], points:18, why:"May be impersonating a trusted organisation or service."},
+  {name:"Install or click pressure", patterns:[/\b(click|tap|open)\s+(here|this link|the link)\b/i, /\b(install|download)\b.{0,30}\b(apk|application|app)\b/i], points:16, why:"Encourages clicking a link or installing an application."}
+];

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberShield | Message & Email Safety</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap">
+<style>
+:root{--navy:#0b1f3a;--gold:#b08d3c;--line:#cdd5e1;--ink:#172033;--soft:#4d5b73;font-family:'IBM Plex Sans',Segoe UI,Arial,sans-serif;color:var(--ink);background:#f1f3f7;color-scheme:light}
+*{box-sizing:border-box}body{max-width:1050px;margin:auto;padding:0 20px 24px}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;color:var(--navy)}
+header{background:var(--navy);color:#fff;margin:0 calc(50% - 50vw);padding:30px max(20px,calc(50vw - 505px));border-bottom:4px solid var(--gold)}
+h1{margin:6px 0;font-size:2.2rem;color:#fff}header p,header small{color:#d5deee}
+.badge{font-size:.75rem;letter-spacing:.12em;color:#e6cc8a;font-weight:600}
+h2{font-size:1.3rem;margin-top:0;border-bottom:1px solid var(--line);padding-bottom:8px}
+.muted,small{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0}
+.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:4px;padding:20px}
+.stat{border-top:3px solid var(--navy)}.stat strong{display:block;font:700 2rem 'Source Serif 4',Georgia,serif;color:var(--navy)}
+section{margin-top:22px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:3px;padding:11px 18px;font:600 1rem inherit;font-family:inherit;cursor:pointer}
+button.secondary{background:#fff;color:var(--navy)}button:hover{filter:brightness(1.15)}
+textarea,input{width:100%;background:#fff;color:var(--ink);border:1px solid #9eabc0;border-radius:3px;padding:11px;font:inherit;margin:5px 0 12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{font-weight:600}article{background:#fafbfc;border:1px solid var(--line);border-left:6px solid #64748b;border-radius:3px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+article.high{border-left-color:#b42318}article.mid{border-left-color:#b45309}article.low{border-left-color:#15703f}
+article h3{margin:0 0 8px}.score{font-weight:700;font-size:1.1rem}.high .score{color:#b42318}.mid .score{color:#92400e}.low .score{color:#15703f}
+.reason{margin:5px 0}.pill{display:inline-block;border-radius:3px;padding:3px 8px;background:#e4e9f2;font-size:.8rem;margin:2px}
+.history-item{border-top:1px solid var(--line);padding:9px 0}
+#status{color:#92400e;min-height:1.5em}
+footer{margin:30px 0;color:var(--soft);font-size:.9rem;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:600px){h1{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">DIGITAL SAFETY CENTRE · EDUCATIONAL PROJECT</span>
+  <h1>CyberShield</h1>
+  <p>Check suspicious SMS messages and review recent Gmail messages for common phishing indicators.</p>
+  <p><small>Analysis is heuristic, not a guarantee. Never share passwords, PINs or OTPs.</small></p>
+</header>
+
+<div class="grid" aria-label="Scan statistics">
+  <div class="stat">Messages scanned<strong id="totalScanned">0</strong></div>
+  <div class="stat">High risk<strong id="highCount">0</strong></div>
+  <div class="stat">Suspicious<strong id="midCount">0</strong></div>
+  <div class="stat">Low risk<strong id="lowCount">0</strong></div>
+</div>
+
+<section class="panel">
+  <h2>Check a text message</h2>
+  <p class="muted">Copy a message you received and paste it below. Browsers cannot directly read your phone's SMS inbox.</p>
+  <label for="smsSender">Sender (optional)</label>
+  <input id="smsSender" autocomplete="off" placeholder="e.g. VM-SBIINB or sender number">
+  <label for="smsText">Message content</label>
+  <textarea id="smsText" rows="5" placeholder="Paste the SMS or message here"></textarea>
+  <div class="row"><button id="checkSms">Analyse message</button><button class="secondary" id="clearSms">Clear</button></div>
+  <div id="smsResult" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+  <h2>Check Gmail</h2>
+  <p class="muted">Reads up to 10 recent inbox messages after you grant read-only Google permission.</p>
+  <div class="row"><button id="signin">Sign in with Google</button><button class="secondary" id="clearHistory">Clear session history</button></div>
+  <p id="status" aria-live="polite"></p>
+  <div id="list"></div>
+</section>
+
+<section class="panel">
+  <h2>Recent scan history</h2>
+  <p class="muted">History stays in this browser tab and is cleared when you refresh or close it.</p>
+  <div id="history"><p class="muted">No messages scanned yet.</p></div>
+</section>
+
+<footer>CyberShield is an educational project. A low-risk result does not prove a message is genuine. Verify requests using the organisation's official app or website.</footer>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+</body>
+</html>
