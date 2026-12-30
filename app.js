@@ -23,12 +23,16 @@ function extractHosts(text) {
   return found;
 }
 
+// Safety warnings such as "never share your OTP" must not count as requests.
+const SAFETY_WARNING = /\b(?:do not|don['’]?t|never|should not|will not|won['’]t)\s+(?:ever\s+)?(?:(?:ask|request)s?\s+(?:you\s+)?(?:to\s+|for\s+)?)?(?:share|send|provide|enter|confirm|disclose|reveal|click|tap|open)\b(?:(?!\b(?:but|unless|except|instead)\b)[^.!?;\n])*/gi;
+
 function analyse(message, sender="") {
   let score = 0;
   const reasons = [];
   const text = String(message || "");
+  const checked = text.replace(SAFETY_WARNING, " ");
   for (const rule of rules) {
-    if (rule.patterns.some(pattern => pattern.test(text))) {
+    if (rule.patterns.some(pattern => pattern.test(checked))) {
       score += rule.points;
       reasons.push(rule.why);
     }
