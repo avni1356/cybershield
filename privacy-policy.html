@@ -30,8 +30,31 @@
   <h2>3. How Information Is Used</h2>
   <p>Information is used only to analyse messages for potential phishing indicators and display security warnings. CyberShield does not send, modify, or delete Gmail messages.</p>
 
-  <h2>4. Data Storage and Sharing</h2>
-  <p>Describe here whether message contents, access tokens, or other personal information are stored, where they are stored, and whether they are shared with any third parties. Do not publish this policy until this section accurately reflects your implementation.</p>
+  
+<h2>4. Data Storage and Sharing</h2>
+<p>
+CyberShield processes Gmail message content directly in the user's
+browser after the user grants permission through Google OAuth.
+The application uses the Gmail API with read-only access.
+</p>
+<p>
+In the current implementation, message contents and scan results
+are processed in browser memory. Scan history and statistics are
+maintained temporarily during the active page session. The
+application code does not intentionally save these results to a
+database or browser storage.
+</p>
+<p>
+The Google OAuth access token is used in memory to make authorised
+Gmail API requests. CyberShield does not intentionally store this
+token in a database or browser storage.
+</p>
+<p>
+CyberShield does not intentionally sell or share Gmail message
+contents with third parties. Gmail data is requested from and
+processed through Google's API.
+</p>
+
 
   <h2>5. Google API Services</h2>
   <p>CyberShield's use of information received from Google APIs adheres to the Google API Services User Data Policy, including its Limited Use requirements.</p>
