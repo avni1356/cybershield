@@ -206,3 +206,25 @@ $("signin").addEventListener("click",()=>{
 
 updateStats();
 renderHistory();
+$("checkLink").addEventListener("click", () => {
+  const out = $("linkResult");
+  out.textContent = "";
+  const raw = $("linkText").value.trim();
+  let url;
+  try { url = new URL(/^https?:\/\//i.test(raw) ? raw : "https://" + raw); } catch {}
+  if (!url || /\s/.test(raw) || !url.hostname.includes(".")) {
+    add(out, "p", "Paste one valid link.");
+    return;
+  }
+  const result = analyse(url.href);
+  const extra = [];
+  if (url.username) extra.push("The link uses an @ trick that can hide the real website.");
+  if (url.hostname.includes("xn--")) extra.push("The domain uses special characters that can imitate another name.");
+  if (result.score > 0 || extra.length) {
+    if (result.score === 0) result.reasons = [];
+    result.reasons.push(...extra);
+    result.score = Math.min(100, Math.max(30, result.score + extra.length * 30));
+    result.level = result.score >= 60 ? "high" : "mid";
+  }
+  card(out, "Link to " + url.hostname, "", result, SMS_LABELS);
+});
