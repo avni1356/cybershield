@@ -62,6 +62,15 @@ footer{margin:30px 0;color:var(--soft);font-size:.9rem;border-top:1px solid var(
 </section>
 
 <section class="panel">
+  <h2>Check a link</h2>
+  <p class="muted">Checks the address for warning signs without opening the website.</p>
+  <label for="linkText">Paste a link (don't open it first)</label>
+  <input id="linkText" autocomplete="off" placeholder="e.g. https://example.com/login">
+  <div class="row"><button id="checkLink">Check link</button></div>
+  <div id="linkResult" aria-live="polite"></div>
+</section>
+
+<section class="panel">
   <h2>Check Gmail</h2>
   <p class="muted">Reads up to 10 recent inbox messages after you grant read-only Google permission.</p>
   <div class="row"><button id="signin">Sign in with Google</button><button class="secondary" id="clearHistory">Clear session history</button></div>
